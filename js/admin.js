@@ -104,12 +104,13 @@
     offerNewProducts();
   }
 
-  /* Novidades de js/data.js (NEW_PRODUCTS) que ainda não estão no banco: o aviso oferece adicioná-las. */
+  /* Novidades de js/data.js (NEW_PRODUCTS) que ainda não estão no banco: o aviso oferece adicioná-las.
+     "Agora não" esconde o aviso só até fechar o navegador (sessionStorage). */
   const DISMISS_KEY = "sillage-admin-new-dismissed";
   function pendingNew() {
     if (typeof NEW_PRODUCTS === "undefined") return [];
     const have = new Set(products.map((p) => p.id));
-    const dismissed = (localStorage.getItem(DISMISS_KEY) || "").split(",");
+    const dismissed = (sessionStorage.getItem(DISMISS_KEY) || "").split(",");
     return PRODUCTS.filter((p) => NEW_PRODUCTS.includes(p.id) && !have.has(p.id) && !dismissed.includes(p.id));
   }
   function offerNewProducts() {
@@ -138,8 +139,8 @@
   });
   $("[data-new-dismiss]").addEventListener("click", () => {
     const ids = pendingNew().map((p) => p.id);
-    const old = (localStorage.getItem(DISMISS_KEY) || "").split(",").filter(Boolean);
-    localStorage.setItem(DISMISS_KEY, [...old, ...ids].join(","));
+    const old = (sessionStorage.getItem(DISMISS_KEY) || "").split(",").filter(Boolean);
+    sessionStorage.setItem(DISMISS_KEY, [...old, ...ids].join(","));
     offerNewProducts();
   });
 

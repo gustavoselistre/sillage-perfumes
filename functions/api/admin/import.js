@@ -27,9 +27,11 @@ export async function onRequestPost({ request, env }) {
     const fresh = rows.filter(([id]) => !have.has(id));
     if (!fresh.length) return json({ imported: 0 });
     const { top } = await env.DB.prepare("SELECT COALESCE(MIN(position), 0) AS top FROM products").first();
-    const stmt = env.DB.prepare("INSERT INTO products (id, position, data) VALUES (?1, ?2, ?3)");
-    await env.DB.batch(fresh.map(([id, data], i) => stmt.bind(id, top - fresh.length + i, JSON.stringify(data))));
-    return json({ imported: fresh.length }, 201);
+    // OR IGNORE: se outra aba do painel adicionou o mesmo produto ao mesmo tempo, ele é pulado sem erro.
+    const stmt = env.DB.prepare("INSERT OR IGNORE INTO products (id, position, data) VALUES (?1, ?2, ?3)");
+    const done = await env.DB.batch(fresh.map(([id, data], i) => stmt.bind(id, top - fresh.length + i, JSON.stringify(data))));
+    const imported = done.reduce((sum, r) => sum + ((r.meta && r.meta.changes) || 0), 0);
+    return json({ imported }, imported ? 201 : 200);
   }
 
   const stmt = env.DB.prepare("INSERT INTO products (id, position, data) VALUES (?1, ?2, ?3)");
