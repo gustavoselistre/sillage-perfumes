@@ -101,7 +101,47 @@
     }
     show("list");
     renderList();
+    offerNewProducts();
   }
+
+  /* Novidades de js/data.js (NEW_PRODUCTS) que ainda não estão no banco: o aviso oferece adicioná-las. */
+  const DISMISS_KEY = "sillage-admin-new-dismissed";
+  function pendingNew() {
+    if (typeof NEW_PRODUCTS === "undefined") return [];
+    const have = new Set(products.map((p) => p.id));
+    const dismissed = (localStorage.getItem(DISMISS_KEY) || "").split(",");
+    return PRODUCTS.filter((p) => NEW_PRODUCTS.includes(p.id) && !have.has(p.id) && !dismissed.includes(p.id));
+  }
+  function offerNewProducts() {
+    const list = pendingNew();
+    $("[data-new-products]").hidden = !list.length;
+    if (!list.length) return;
+    $("[data-new-text]").textContent =
+      `${list.length} ${list.length === 1 ? "perfume novo pronto" : "perfumes novos prontos"} para entrar no site: ` +
+      list.map((p) => p.name).join(", ") + ".";
+  }
+  $("[data-new-add]").addEventListener("click", async (e) => {
+    const button = e.currentTarget;
+    const list = pendingNew();
+    button.disabled = true;
+    try {
+      const { imported } = await api("/api/admin/import", { method: "POST", body: JSON.stringify({ products: list, append: true }) });
+      products = await api("/api/admin/products");
+      renderList();
+      offerNewProducts();
+      toast(`${imported} ${imported === 1 ? "perfume adicionado" : "perfumes adicionados"} no topo da vitrine.`);
+    } catch (err) {
+      toast(err.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $("[data-new-dismiss]").addEventListener("click", () => {
+    const ids = pendingNew().map((p) => p.id);
+    const old = (localStorage.getItem(DISMISS_KEY) || "").split(",").filter(Boolean);
+    localStorage.setItem(DISMISS_KEY, [...old, ...ids].join(","));
+    offerNewProducts();
+  });
 
   function renderList() {
     const list = visible();

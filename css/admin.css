@@ -101,6 +101,10 @@ textarea { resize: vertical; }
 .topbar__title { margin: 0; font-weight: 600; color: var(--heading); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Lista ---------- */
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-bottom: 12px; padding: 12px 16px; border: 1px solid var(--gold); border-radius: 12px; }
+.notice p { margin: 0; }
+.notice__actions { display: flex; gap: 8px; align-items: center; }
 .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .toolbar__search, .toolbar [data-new] { grid-column: 1 / -1; }
 @media (min-width: 760px) {
