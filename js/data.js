@@ -255,6 +255,24 @@ const PRODUCTS = [
     image: "img/products/attar-al-wesal.jpg", bottle: { bg: ["#d9822b", "#3d1d08"] }, // pág. 13
   },
   {
+    id: "bareeq-al-dhahab", brand: "Al Wataniah", name: "Bareeq Al Dhahab", category: "masculino",
+    families: ["oriental", "amadeirado"], price: null,
+    notes: { topo: "Açafrão, pimenta e rosa.", coracao: "Oud, caramelo, patchouli e notas florais.", fundo: "Incenso, âmbar, almíscar, resinas e notas amadeiradas." },
+    image: "img/products/bareeq-al-dhahab.jpg", bottle: { bg: ["#d9822b", "#3d1d08"] },
+  },
+  {
+    id: "art-of-universe", brand: "Lattafa Pride", name: "Art of Universe", category: "masculino",
+    families: ["citrico", "aromatico"], price: null,
+    notes: { topo: "Tangerina, gengibre, bergamota e menta.", coracao: "Pera e flor de laranjeira.", fundo: "Almíscar, âmbar e cedro." },
+    image: "img/products/art-of-universe.jpg", bottle: { bg: ["#8fa88a", "#1f2e22"] },
+  },
+  {
+    id: "teriaq", brand: "Lattafa", name: "Teriaq", category: "masculino",
+    families: ["gourmand", "oriental"], price: null,
+    notes: { topo: "Caramelo, pimenta-rosa, amêndoa amarga e damasco.", coracao: "Mel, ruibarbo, flores brancas e rosa.", fundo: "Baunilha, couro, ládano, almíscar e vetiver." },
+    image: "img/products/teriaq.jpg", bottle: { bg: ["#e9c79a", "#5a3a1c"] },
+  },
+  {
     id: "khanjar", brand: "Lattafa", name: "Khanjar", category: "masculino",
     families: ["oriental", "amadeirado"], price: 479,
     notes: { topo: "Noz-moscada, gengibre, pimenta pimento.", coracao: "Cashmeran, violeta, patchouli.", fundo: "Vetiver, incenso, musk, couro." },
@@ -434,6 +452,42 @@ const PRODUCTS = [
     families: ["citrico", "aromatico"], price: 239,
     notes: { topo: "Almíscar, notas verdes e cítricos.", coracao: "Notas herbais e amadeiradas.", fundo: "Notas atalcadas e especiadas." },
     image: "img/products/ameerati.jpg", bottle: { bg: ["#e6c34a", "#5a4a12"] }, // pág. 21
+  },
+  {
+    id: "la-voie", brand: "Maison Alhambra", name: "La Voie", category: "feminino",
+    families: ["floral", "oriental"], price: null,
+    notes: { topo: "Flor de laranjeira e bergamota.", coracao: "Tuberosa e jasmim indiano.", fundo: "Baunilha de Madagascar, almíscar branco e cedro." },
+    image: "img/products/la-voie.jpg", bottle: { bg: ["#e8a3b3", "#5b2433"] },
+  },
+  {
+    id: "tenderina", brand: "Maison Alhambra", name: "Chants Tenderina", category: "feminino",
+    families: ["frutado", "floral"], price: null,
+    notes: { topo: "Bergamota, flor de toranja e pêssego.", coracao: "Rosa, jasmim e íris.", fundo: "Almíscar branco, baunilha, vetiver e patchouli." },
+    image: "img/products/tenderina.jpg", bottle: { bg: ["#f0a35c", "#6b2e12"] },
+  },
+  {
+    id: "ameerat-al-arab", brand: "Asdaaf", name: "Ameerat Al Arab", category: "feminino",
+    families: ["floral", "citrico"], price: null,
+    notes: { topo: "Notas cítricas e bergamota.", coracao: "Almíscar branco e aloe vera.", fundo: "Jasmim, almíscar, notas amadeiradas e oud." },
+    image: "img/products/ameerat-al-arab.jpg", bottle: { bg: ["#e8a3b3", "#5b2433"] },
+  },
+  {
+    id: "ameerat-al-arab-sugar-crown", brand: "Asdaaf", name: "Ameerat Al Arab Sugar Crown", category: "feminino",
+    families: ["gourmand", "frutado"], price: null,
+    notes: { topo: "Laranja cristalizada e pera.", coracao: "Jasmim e algodão-doce.", fundo: "Creme de baunilha, ládano, fava-tonka e patchouli." },
+    image: "img/products/ameerat-al-arab-sugar-crown.jpg", bottle: { bg: ["#e9c79a", "#5a3a1c"] },
+  },
+  {
+    id: "petra", brand: "Lattafa", name: "Petra", category: "feminino",
+    families: ["gourmand", "floral"], price: null,
+    notes: { topo: "Ameixa e rum.", coracao: "Tuberosa e coco.", fundo: "Pralinê, almíscar e baunilha." },
+    image: "img/products/petra.jpg", bottle: { bg: ["#e9c79a", "#5a3a1c"] },
+  },
+  {
+    id: "velvet-gold", brand: "Orientica", name: "Velvet Gold", category: "feminino",
+    families: ["oriental", "gourmand"], price: null,
+    notes: { topo: "Caramelo, violeta, pimenta-rosa e bergamota.", coracao: "Notas atalcadas, rosa e patchouli.", fundo: "Baunilha, almíscar e notas animálicas." },
+    image: "img/products/velvet-gold.jpg", bottle: { bg: ["#d9822b", "#3d1d08"] },
   },
   {
     id: "royal-amber", brand: "Orientica", name: "Royal Amber", category: "feminino",
@@ -713,6 +767,13 @@ const PRODUCTS = [
 /* Carrossel do topo.
    action: "#ancora" rola até a seção; "whatsapp" abre a conversa com a mensagem.
    filter (opcional): ativa o filtro de família ao clicar. product: id do frasco exibido. */
+/* Novidades para o painel: ids de PRODUCTS que ainda não estão no banco. Ao abrir o /admin, um aviso
+   oferece adicioná-los de uma vez (com foto, preço e notas daqui). Depois de adicionados, o aviso some sozinho. */
+const NEW_PRODUCTS = [
+  "la-voie", "tenderina", "teriaq", "ameerat-al-arab", "ameerat-al-arab-sugar-crown",
+  "petra", "art-of-universe", "velvet-gold", "bareeq-al-dhahab",
+];
+
 const SLIDES = [
   {
     eyebrow: "Sillage Perfumes Importados",
