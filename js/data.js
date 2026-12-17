@@ -273,6 +273,12 @@ const PRODUCTS = [
     image: "img/products/teriaq.jpg", bottle: { bg: ["#e9c79a", "#5a3a1c"] },
   },
   {
+    id: "ameer-al-arab-imperium", brand: "Asdaaf", name: "Ameer Al Arab Imperium", category: "masculino",
+    families: ["aromatico", "amadeirado"], price: null,
+    notes: { topo: "Bergamota, sálvia e gengibre.", coracao: "Gerânio, cashmeran e maçã.", fundo: "Âmbar, sândalo e almíscar." },
+    image: "img/products/ameer-al-arab-imperium.jpg", bottle: { bg: ["#8fa88a", "#1f2e22"] }, // foto de loja online
+  },
+  {
     id: "khanjar", brand: "Lattafa", name: "Khanjar", category: "masculino",
     families: ["oriental", "amadeirado"], price: 479,
     notes: { topo: "Noz-moscada, gengibre, pimenta pimento.", coracao: "Cashmeran, violeta, patchouli.", fundo: "Vetiver, incenso, musk, couro." },
@@ -360,6 +366,20 @@ const PRODUCTS = [
     notes: { topo: "Tangerina e incenso.", coracao: "Íris e acorde de raiz de figueira.", fundo: "Cedro e acorde de couro." },
     sizes: ["100 ml"],
     image: "img/products/boss-bottled-parfum.jpg", bottle: { bg: ["#d8b25a", "#2e1c08"] }, // foto de loja online
+  },
+  {
+    id: "212-vip-men", brand: "Carolina Herrera", name: "212 VIP Men", category: "masculino",
+    families: ["aromatico", "amadeirado"], price: null,
+    bottles: [{ size: "100 ml", price: null }, { size: "200 ml", price: null }],
+    notes: { topo: "Lima-caviar, menta gelada e pimenta-preta.", coracao: "Vodca, gin e gengibre.", fundo: "Âmbar, couro e madeiras." },
+    image: "img/products/212-vip-men.jpg", bottle: { bg: ["#d8b25a", "#2e1c08"] }, // foto de loja online
+  },
+  {
+    id: "ferrari-black", brand: "Ferrari", name: "Scuderia Ferrari Black", category: "masculino",
+    families: ["amadeirado", "oriental"], price: null,
+    sizes: ["125 ml"],
+    notes: { topo: "Bergamota, limão e maçã.", coracao: "Cardamomo, canela, jasmim e rosa.", fundo: "Âmbar, cedro, baunilha e almíscar." },
+    image: "img/products/ferrari-black.jpg", bottle: { bg: ["#8a5a2b", "#2a1a0e"] }, // foto de loja online
   },
   {
     id: "azzaro-pour-homme", brand: "Azzaro", name: "Azzaro Pour Homme", category: "masculino",
@@ -772,6 +792,7 @@ const PRODUCTS = [
 const NEW_PRODUCTS = [
   "la-voie", "tenderina", "teriaq", "ameerat-al-arab", "ameerat-al-arab-sugar-crown",
   "petra", "art-of-universe", "velvet-gold", "bareeq-al-dhahab",
+  "ferrari-black", "212-vip-men", "ameer-al-arab-imperium",
 ];
 
 const SLIDES = [
