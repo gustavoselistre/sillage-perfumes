@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -444,6 +445,17 @@ fs.mkdirSync(DIST);
 ["css", "js", "img", "admin"].forEach((dir) => fs.cpSync(path.join(ROOT, dir), path.join(DIST, dir), { recursive: true }));
 ["_headers", "robots.txt", "site.webmanifest"].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f)));
 fs.rmSync(path.join(DIST, "img", "README.md"), { force: true });
+
+// Painel: /js e /css ficam até 4 h no cache do navegador. Um ?v=<hash do arquivo> em cada link faz o painel
+// pegar o código novo logo depois do deploy (ex.: o aviso de NEW_PRODUCTS do data.js).
+{
+  const adminHtml = path.join(DIST, "admin", "index.html");
+  const stamped = fs.readFileSync(adminHtml, "utf8").replace(/((?:src|href)=")\/((?:js|css)\/[\w.-]+\.(?:js|css))"/g, (m, attr, rel) => {
+    const hash = createHash("sha256").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 10);
+    return `${attr}/${rel}?v=${hash}"`;
+  });
+  fs.writeFileSync(adminHtml, stamped);
+}
 
 const write = (rel, html) => {
   const file = path.join(DIST, rel.endsWith("/") ? `${rel}index.html` : rel);
